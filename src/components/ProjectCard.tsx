@@ -28,7 +28,6 @@ export default function ProjectCard({
   variant?: 'lead' | 'compact'
 }) {
   const result = project.results?.[0]
-  const isData = project.category === 'data-engineering'
 
   if (variant === 'compact') {
     return (
