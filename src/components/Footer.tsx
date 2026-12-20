@@ -64,7 +64,6 @@ export default function Footer() {
       <div className="border-t border-[var(--color-border)]">
         <div className="container-page flex flex-col items-start justify-between gap-2 py-5 text-xs text-[var(--color-text-faint)] sm:flex-row sm:items-center">
           <p>© {new Date().getFullYear()} Vivek Rokadi. All rights reserved.</p>
-          <p className="font-mono">Built with React, TypeScript &amp; Tailwind CSS</p>
         </div>
       </div>
     </footer>
