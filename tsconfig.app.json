@@ -22,5 +22,5 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src", "legacy-backup/ProjectCard.tsx", "legacy-backup/ProjectsSection.back"]
+  "include": ["src"]
 }

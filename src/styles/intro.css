@@ -1,0 +1,116 @@
+.loading {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: var(--bg);
+  display: grid;
+  place-items: center;
+}
+.lanes {
+  width: min(64vw, 750px);
+  fill: none;
+  stroke-linecap: round;
+  overflow: visible;
+  animation: appear 0.34s ease-out both;
+}
+.lanes > path {
+  vector-effect: non-scaling-stroke;
+}
+.lane {
+  --offset: 0s;
+}
+.lane-1 {
+  --offset: 0.13s;
+}
+.lane-2 {
+  --offset: 0.065s;
+}
+.lane path {
+  stroke: var(--warm);
+  stroke-width: 1.5;
+  stroke-dasharray: 14 110;
+  animation: route-line 1.03s var(--offset) cubic-bezier(0.38, 0.08, 0.53, 0.96)
+    2 both;
+}
+.lane .tip {
+  stroke: var(--sand);
+  stroke-width: 2;
+  stroke-dasharray: 3 121;
+  filter: drop-shadow(0 0 5px var(--warm));
+  animation-name: route-tip;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes route-line {
+  0% {
+    stroke-dashoffset: 14;
+    opacity: 0;
+  }
+  25%,
+  75% {
+    opacity: 0.92;
+  }
+  100% {
+    stroke-dashoffset: -100;
+    opacity: 0;
+  }
+}
+@keyframes route-tip {
+  0% {
+    stroke-dashoffset: 3;
+    opacity: 0;
+  }
+  25%,
+  75% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -111;
+    opacity: 0;
+  }
+}
+.intro-edge {
+  position: absolute;
+  bottom: max(4.8vh, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  animation: appear 0.45s ease-out both;
+}
+.intro-edge strong {
+  font-size: clamp(19px, 1.7vw, 28px);
+  font-weight: 620;
+  letter-spacing: -0.055em;
+}
+.intro-edge button {
+  padding: 13px 0 13px 15px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.intro-edge button:hover {
+  color: var(--warm);
+}
+@media (max-width: 760px) {
+  .lanes {
+    width: 87vw;
+  }
+}
+@media (max-width: 930px) {
+  .lane path {
+    stroke-width: 2.1;
+  }
+  .lane .tip {
+    stroke-width: 2.9;
+  }
+}
+@media (max-width: 540px) {
+  .lane path {
+    stroke-width: 3;
+  }
+  .lane .tip {
+    stroke-width: 4.2;
+  }
+}

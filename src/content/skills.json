@@ -1,0 +1,107 @@
+{
+  "groups": [
+    {
+      "label": "Languages",
+      "items": [
+        "Python",
+        "SQL",
+        "JavaScript"
+      ]
+    },
+    {
+      "label": "Databases",
+      "items": [
+        "MySQL",
+        "Amazon Redshift",
+        "Delta Lake"
+      ]
+    },
+    {
+      "label": "Data engineering",
+      "items": [
+        "PySpark",
+        "pandas",
+        "Databricks Auto Loader",
+        "Parquet",
+        "Dimensional modeling",
+        "ADLS Gen2",
+        "Amazon S3"
+      ]
+    },
+    {
+      "label": "Cloud",
+      "items": [
+        "Azure Databricks",
+        "Databricks Jobs",
+        "Unity Catalog",
+        "AWS Lambda",
+        "Amazon S3",
+        "Amazon Redshift"
+      ]
+    },
+    {
+      "label": "Analytics",
+      "items": [
+        "PySpark",
+        "pandas",
+        "AWS Lambda",
+        "SQL"
+      ]
+    },
+    {
+      "label": "Tools",
+      "items": [
+        "Git",
+        "GitHub"
+      ]
+    }
+  ],
+  "expertise": [
+    {
+      "name": "Ingest new data",
+      "example": "ShopVista gives daily orders, returns, and shipments separate stream checkpoints. CarePlus lands MySQL tickets and local logs together in S3.",
+      "items": [
+        "ADLS Gen2",
+        "Databricks Auto Loader",
+        "Amazon S3",
+        "MySQL"
+      ],
+      "project": "shopvista"
+    },
+    {
+      "name": "Clean and transform",
+      "example": "ShopVista parses dates, normalizes carrier and return-reason text, and removes repeated records by key. CarePlus uses Lambda and pandas to clean files and write Parquet.",
+      "items": [
+        "Python",
+        "PySpark",
+        "pandas",
+        "AWS Lambda",
+        "Parquet"
+      ],
+      "project": "shopvista"
+    },
+    {
+      "name": "Model for analysis",
+      "example": "ShopVista keeps its order-item fact separate from reference dimensions, then groups daily sales by date and currency. CarePlus loads processed outputs into Redshift for SQL analysis.",
+      "items": [
+        "SQL",
+        "Dimensional modeling",
+        "Delta Lake",
+        "Amazon Redshift"
+      ],
+      "project": "shopvista"
+    },
+    {
+      "name": "Run and verify",
+      "example": "A manual Bronze → Silver → Gold monthly rerun without new files left both ShopVista Gold counts unchanged. Rule checks found zero mismatches.",
+      "items": [
+        "Azure Databricks",
+        "Databricks Jobs",
+        "Unity Catalog",
+        "Git",
+        "GitHub"
+      ],
+      "project": "shopvista"
+    }
+  ]
+}

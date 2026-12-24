@@ -1,0 +1,116 @@
+{
+  "order": 1,
+  "featured": true,
+  "category": "Data engineering",
+  "label": "Azure data engineering",
+  "title": "ShopVista",
+  "summary": "An incremental Azure Databricks pipeline for daily e-commerce sales and monthly returns and shipments.",
+  "problem": "ShopVista, a growing e-commerce business, faced challenges with data scattered across multiple files and systems, causing manual reconciliation, inconsistent reporting, and delayed insights. To solve this, I designed and implemented a centralized data platform on Microsoft Azure using Azure Data Lake Storage Gen2 and Azure Databricks.",
+  "stack": [
+    "Azure Databricks",
+    "ADLS Gen2",
+    "PySpark",
+    "Auto Loader",
+    "Delta Lake",
+    "Databricks Jobs",
+    "Unity Catalog"
+  ],
+  "repo": "https://github.com/vivekrokadi/shopvista-azure-databricks",
+  "flows": [
+    {
+      "label": "Daily sales",
+      "stages": [
+        {
+          "label": "Bronze",
+          "title": "Land and track source files",
+          "detail": "Auto Loader reads new order-item CSVs from ADLS Gen2. Five reference datasets are loaded separately in batch."
+        },
+        {
+          "label": "Silver",
+          "title": "Clean and deduplicate",
+          "detail": "PySpark standardizes the order-item data. Order ID and item sequence identify an order-item line."
+        },
+        {
+          "label": "Gold",
+          "title": "Merge and aggregate",
+          "detail": "The Gold fact table uses Delta Change Data Feed and keyed merges. A separate table summarizes sales by date and currency."
+        }
+      ]
+    },
+    {
+      "label": "Monthly returns & shipments",
+      "stages": [
+        {
+          "label": "Bronze",
+          "title": "Ingest two independent feeds",
+          "detail": "Returns and shipments have separate ADLS landing folders, Bronze tables, and Auto Loader checkpoints."
+        },
+        {
+          "label": "Silver",
+          "title": "Standardize and merge",
+          "detail": "Clean dates, return reasons, and carrier names. Use an insert-only merge keyed by order ID, order date, and return timestamp for returns, and by shipment ID for shipments."
+        },
+        {
+          "label": "Gold",
+          "title": "Enrich and verify",
+          "detail": "The return table adds 15-day policy flags. The shipment table adds carrier groups and a weekend flag based on order date because the source has no shipment date."
+        }
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "title": "Track files and records separately",
+      "detail": "A checkpoint remembers ingested files. Business keys in Silver and Gold deal with repeated records that arrive in separate files."
+    },
+    {
+      "title": "Keep the monthly workflow independent",
+      "detail": "Returns and shipments use a separate Bronze → Silver → Gold job. Both the daily and monthly schedules were configured."
+    }
+  ],
+  "checks": [
+    {
+      "title": "Rerun without new files",
+      "detail": "A fresh manual monthly run completed all three tasks and left both Gold row counts unchanged."
+    },
+    {
+      "title": "Gold rules",
+      "detail": "Validation found zero rule mismatches and zero negative return durations."
+    }
+  ],
+  "solution": "Designed and built an automated Azure data engineering solution using Databricks, Unity Catalog and the Bronze – Silver – Gold architecture to transform raw e-commerce data into analytics-ready fact and dimension tables powering Power BI dashboards.",
+  "sources": "ShopVista implements an automated data pipeline using ADLS Gen2, Azure Databricks, PySpark, and Delta Lake, following the Bronze–Silver–Gold Medallion Architecture. Daily pipelines process dimensions and sales orders, while monthly pipelines handle shipments and returns. Schema enforcement, data quality checks, and star-schema modeling deliver reliable, analytics-ready datasets for downstream Power BI reporting.",
+  "model": "A transaction can include multiple products. I use the transaction ID and item sequence together to identify an order line. The daily summary groups sales by date and currency, so it never adds different currencies together.",
+  "quality": "Checkpoints prevent file reprocessing. Separate business keys handle duplicate records across files. The source lacks a shipment date, so the weekend flag describes the order date.",
+  "result": "The Gold layer delivered analytics-ready datasets optimized for Power BI.",
+  "entities": [
+    "Order items",
+    "Transaction + sequence",
+    "Sales by day and currency"
+  ],
+  "pipeline": [
+    ["Order files", "CSV"],
+    ["Auto Loader", "ADLS Gen2"],
+    ["Bronze", "Raw Delta"],
+    ["Silver", "Deduplicate"],
+    ["Gold", "Keyed merge"],
+    ["Sales", "Daily totals"]
+  ],
+  "metrics": [
+    {
+      "value": "1,188,115",
+      "short": "Order items",
+      "label": "order-item rows in Gold"
+    },
+    {
+      "value": "20,194",
+      "short": "Returns",
+      "label": "return rows in Gold"
+    },
+    {
+      "value": "679,731",
+      "short": "Shipments",
+      "label": "shipment rows in Gold"
+    }
+  ]
+}

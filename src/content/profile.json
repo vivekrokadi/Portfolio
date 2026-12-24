@@ -1,0 +1,72 @@
+{
+  "name": "Vivek Rokadi",
+  "initials": "VR",
+  "role": "Data Engineer",
+  "email": "vivekrokadi@gmail.com",
+  "github": "https://github.com/vivekrokadi",
+  "linkedin": "https://www.linkedin.com/in/vivek-rokadi",
+  "resume": "/resume/vivek-rokadi-resume.pdf",
+  "availability": "Open to data engineering roles",
+  "intro": "I’m Vivek Rokadi, a data engineer building cloud pipelines, lakehouses and analytics-ready datasets with Python, SQL and Spark.",
+  "about": "I turn raw files and application events into tables people can query. I build incremental pipelines on Azure and AWS, model data for reporting and check that every refresh gives the right result.",
+  "stack": [
+    "Python",
+    "SQL",
+    "Apache Spark",
+    "Databricks",
+    "Azure",
+    "AWS"
+  ],
+  "experience": [
+    {
+      "title": "Full Stack Developer Intern",
+      "org": "Cybria Secure",
+      "dates": "January – July 2026",
+      "text": "I worked on a backend that accepted jobs, processed them in the background, and reported their status to users.",
+      "stack": [
+        "Node.js",
+        "Express",
+        "MongoDB",
+        "BullMQ",
+        "Socket.IO"
+      ],
+      "points": [
+        "Built Node.js and Express REST APIs for job submission, history, and reporting. Used MongoDB to store the records and worked as part of a three-intern team.",
+        "Implemented BullMQ job queues to handle processing away from the request that submitted the work.",
+        "Used Socket.IO to send job-status updates to the interface."
+      ]
+    },
+    {
+      "title": "B.Tech in Computer Science and Engineering",
+      "org": "Sanjay Ghodawat University, Kolhapur",
+      "dates": "September 2022 – June 2026",
+      "text": "My studies in databases and software engineering led me to build the backend for FinWise, a team project on personal finance."
+    }
+  ],
+  "certifications": [
+    {
+      "name": "Data Engineering Basics for Data Analysts",
+      "issuer": "Codebasics",
+      "date": "Nov 20, 2026",
+      "credentialId": "CB-103-736619",
+      "verifyUrl": "https://codebasics.io/certificate/CB-103-736619",
+      "issuerKey": "other"
+    },
+    {
+      "name": "Python: Beginner to Advanced For Data Professionals",
+      "issuer": "Codebasics",
+      "date": "Sep 27, 2026",
+      "credentialId": "CB-48-736619",
+      "verifyUrl": "https://codebasics.io/certificate/CB-48-736619",
+      "issuerKey": "other"
+    },
+    {
+      "name": "SQL Beginner to Advanced For Data Professionals",
+      "issuer": "Codebasics",
+      "date": "Aug 09, 2026",
+      "credentialId": "CB-50-736619",
+      "verifyUrl": "https://codebasics.io/certificate/CB-50-736619",
+      "issuerKey": "other"
+    }
+  ]
+}

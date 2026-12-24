@@ -1,0 +1,83 @@
+{
+  "order": 2,
+  "featured": true,
+  "category": "Data engineering",
+  "label": "AWS data engineering",
+  "title": "CarePlus",
+  "summary": "A serverless ETL pipeline that brings support tickets and logs together for SQL analysis.",
+  "problem": "CarePlus is a Data Engineering project based on a simulated BPO business scenario. Customer support tickets and system logs are scattered across multiple OLTP systems, creating data silos and limiting visibility into customer issues, agent performance, and system health. The project addresses this challenge by implementing a centralized ETL pipeline that delivers analytics-ready data for downstream reporting.",
+  "stack": [
+    "MySQL",
+    "Amazon S3",
+    "AWS Lambda",
+    "pandas",
+    "Parquet",
+    "Amazon Redshift"
+  ],
+  "repo": "https://github.com/vivekrokadi/care-plus-etl-aws",
+  "flows": [
+    {
+      "label": "Support data pipeline",
+      "stages": [
+        {
+          "label": "Sources",
+          "title": "Bring two sources together",
+          "detail": "The inputs are MySQL support tickets and support logs from local files."
+        },
+        {
+          "label": "S3",
+          "title": "Land the raw files",
+          "detail": "Both sources are uploaded to S3. The raw folder holds the original inputs."
+        },
+        {
+          "label": "Lambda",
+          "title": "Transform to Parquet",
+          "detail": "An S3 upload triggers AWS Lambda. pandas cleans the input and writes processed Parquet to S3."
+        },
+        {
+          "label": "Redshift",
+          "title": "Load for analytics",
+          "detail": "Processed data is loaded into Redshift for SQL queries. The Redshift load is separate from the S3-triggered transformation."
+        }
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "title": "Separate raw from processed data",
+      "detail": "Keeping the original uploads makes it possible to inspect the source or reprocess it later."
+    },
+    {
+      "title": "Trigger transformations on file arrival",
+      "detail": "S3 starts Lambda when raw data arrives. The pipeline does not need to poll the bucket continuously."
+    }
+  ],
+  "solution": "Designed an automated AWS-based ETL pipeline for a BPO company, integrating support tickets and system logs into a single source of truth using Amazon S3, AWS Lambda, and Redshift Serverless, enabling downstream analytics through Power BI.",
+  "sources": "CarePlus implements a fully automated, serverless ETL pipeline on AWS. Support ticket data is extracted from MySQL, while system logs are ingested from cloud storage into Amazon S3, organized into raw and processed zones. AWS Lambda handles data cleaning, transformation, and conversion into analytics-optimized Parquet format. The curated data is then loaded into Amazon Redshift Serverless, providing a centralized, analytics-ready data warehouse that enables downstream reporting and visualization through Power BI.",
+  "model": "Ticket records are keyed by ticket ID. Log records describe events with a timestamp, severity and response time. Keeping these at separate levels of detail avoids counting a ticket once for every log entry.",
+  "quality": "The ticket transformation removes rows without IDs and standardizes misspelled priorities. The log transformation normalizes severity labels, removes duplicates and filters negative response times.",
+  "result": "The pipeline produces Parquet files in S3 and queryable data in Redshift. The warehouse load runs separately from the S3-triggered transformation.",
+  "entities": [
+    "Tickets + logs",
+    "Separate Parquet datasets",
+    "Redshift tables"
+  ],
+  "pipeline": [
+    ["Tickets + logs", "2 sources"],
+    ["S3", "Raw inputs"],
+    ["Lambda", "File trigger"],
+    ["pandas", "Clean rows"],
+    ["Parquet", "S3 output"],
+    ["Redshift", "SQL analysis"]
+  ],
+  "metrics": [
+    {
+      "value": "2",
+      "label": "Input sources"
+    },
+    {
+      "value": "2",
+      "label": "Lambda functions"
+    }
+  ]
+}
