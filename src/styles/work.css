@@ -109,7 +109,7 @@
   color: var(--muted);
   letter-spacing: 0;
 }
-.map li:nth-child(3) {
+.map li:nth-child(6) {
   color: var(--warm);
   border-color: var(--warm);
   background: var(--tint);

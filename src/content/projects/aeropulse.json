@@ -1,0 +1,135 @@
+{
+  "order": 0,
+  "featured": true,
+  "category": "Data engineering",
+  "label": "Azure data engineering",
+  "title": "AeroPulse India",
+  "summary": "An end-to-end Azure Databricks pipeline that processes historical flight observations and airport reference data to analyze aviation activity in India.",
+  "problem": "Historical flight observations and airport reference data come from separate sources, with inconsistent formats and missing or unmatched airport codes. I built AeroPulse India to bring these datasets together, process them reliably, and make observed aviation traffic easier to analyze.",
+  "stack": [
+    "Azure Databricks",
+    "ADLS Gen2",
+    "PySpark",
+    "Delta Lake",
+    "Unity Catalog",
+    "Lakeflow Jobs",
+    "Databricks SQL",
+    "Databricks AI/BI Dashboards"
+  ],
+  "repo": "https://github.com/vivekrokadi/aeropulse-india-azure-databricks",
+  "flows": [
+    {
+      "label": "Airport reference data",
+      "stages": [
+        {
+          "label": "Bronze",
+          "title": "Ingest airport snapshots",
+          "detail": "Download OurAirports CSV data into ADLS Gen2 and load it into a raw Delta table using an explicit schema."
+        },
+        {
+          "label": "Silver",
+          "title": "Clean and validate",
+          "detail": "Standardize airport identifiers, country codes and coordinates, derive airport flags, and separate invalid records."
+        },
+        {
+          "label": "Gold",
+          "title": "Build the airport dimension",
+          "detail": "Create a reusable airport dimension for enriching flight origins and destinations through ICAO code lookups."
+        }
+      ]
+    },
+    {
+      "label": "Monthly flight observations",
+      "stages": [
+        {
+          "label": "Bronze",
+          "title": "Ingest monthly flight files",
+          "detail": "Download and verify compressed OpenSky flight files from Zenodo, store them by year and month in ADLS Gen2, and load raw records into Delta Lake."
+        },
+        {
+          "label": "Silver",
+          "title": "Standardize and deduplicate",
+          "detail": "Clean flight identifiers and timestamps, apply data quality rules, quarantine invalid records, and generate deterministic flight observation IDs."
+        },
+        {
+          "label": "Gold",
+          "title": "Enrich and aggregate traffic",
+          "detail": "Join flight observations with the airport dimension, classify India-related routes, and create daily, monthly, airport and route traffic aggregates for the dashboard."
+        }
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "title": "Build a reusable Medallion pipeline",
+      "detail": "Built a Bronze–Silver–Gold pipeline using PySpark, ADLS Gen2 and Delta Lake in Azure Databricks, processing 7.54M flight observations across Jan–Mar 2020 and validating 86.6K airport records."
+    },
+    {
+      "title": "Automate monthly batch processing",
+      "detail": "Orchestrated six notebook tasks using Lakeflow Jobs, with centralized audit logging, data quality checks and verified idempotent reprocessing. Used year and month parameters and Delta replaceWhere writes to isolate each monthly batch."
+    },
+    {
+      "title": "Model flight data for analytics",
+      "detail": "Developed a flight fact table and four traffic aggregates using airport reference data, supporting an AI/BI dashboard covering 224.8K India-related observations."
+    },
+    {
+      "title": "Optimize Silver-layer processing",
+      "detail": "Consolidated data quality aggregations and cached a reused DataFrame, reducing Silver task runtime from 107s to 74s (approximately 31%) in a workflow comparison."
+    }
+  ],
+  "checks": [
+    {
+      "title": "Monthly reconciliation and unique IDs",
+      "detail": "Verified matching flight record counts across Bronze, Silver and Gold for January, February and March 2020, with zero duplicate observation IDs within each month."
+    },
+    {
+      "title": "Idempotency and data preservation",
+      "detail": "Reprocessed a monthly batch and verified that previously processed months remained unchanged, with zero added, removed or modified logical records in the preservation check."
+    },
+    {
+      "title": "Join and aggregate validation",
+      "detail": "Verified that airport enrichment preserved the flight fact grain and that daily and monthly India-related totals reconciled with the fact data. Missing and unmatched airport codes were retained and tracked."
+    },
+    {
+      "title": "Workflow failure handling",
+      "detail": "Verified that a failed ingestion task prevented downstream tasks from running. Centralized audit logging captures processing status, row counts, duration and error details."
+    }
+  ],
+  "solution": "Designed and implemented a parameterized Azure Databricks data pipeline using the Medallion Architecture, Delta Lake and Unity Catalog. The pipeline transforms raw airport and flight records into validated fact, dimension and aggregate tables for aviation analytics.",
+  "sources": "Historical OpenSky flight observation files published on Zenodo (January–March 2020) and airport reference data from OurAirports. Monthly flight files are stored in ADLS Gen2, while airport data is retained as a dated reference snapshot.",
+  "model": "The flight fact table contains one row per unique flight observation within a source month. Origin and destination ICAO codes are mapped to the airport dimension using left joins, preserving observations even when airport information is missing. Four Gold aggregates support daily traffic, monthly trends, airport movements and routes.",
+  "quality": "Explicit schemas, file checksum validation, deterministic observation IDs, quarantine tables, monthly count reconciliation and mapping-status checks support reliable processing. The airport reference snapshot was collected after the historical flight period, so mappings are not guaranteed to reflect airport metadata in 2020. The source represents observed flight activity rather than official flight counts, delays or cancellations.",
+  "result": "Processed 7,535,783 flight observations and validated 86,601 airport records. Delivered a Databricks AI/BI dashboard covering approximately 224.83K India-related observations, domestic and international activity, airport movements, routes, monthly trends and mapping quality.",
+  "entities": [
+    "Airport dimension",
+    "Flight observation fact",
+    "Daily and monthly traffic",
+    "Airport movements",
+    "Route traffic"
+  ],
+  "pipeline": [
+    ["OpenSky & OurAirports", "CSV / CSV.GZ"],
+    ["ADLS Gen2", "Raw landing"],
+    ["Bronze", "Raw Delta"],
+    ["Silver", "Clean & validate"],
+    ["Gold", "Enrich & aggregate"],
+    ["AI/BI Dashboard", "Aviation analytics"]
+  ],
+  "metrics": [
+    {
+      "value": "7,535,783",
+      "short": "Flight observations",
+      "label": "flight observations processed across three months"
+    },
+     {
+      "value": "86,601",
+      "short": "Airport records",
+      "label": "airport reference records validated"
+    },
+      {
+      "value": "224826",
+      "short": "India-related",
+      "label": "India-related observations"
+    }
+  ]
+}

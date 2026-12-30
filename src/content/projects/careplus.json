@@ -1,6 +1,6 @@
 {
   "order": 2,
-  "featured": true,
+  "featured": false,
   "category": "Data engineering",
   "label": "AWS data engineering",
   "title": "CarePlus",
